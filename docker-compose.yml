@@ -1,0 +1,32 @@
+services:
+  vufind-pr:
+    image: vufind-pr
+    container_name: vufind-pr
+    environment:
+      - VUFIND_LOCAL_DIR=/usr/local/vufind/local
+      - VUFIND_HOME=/usr/local/vufind
+      - VUFIND_LOCAL_MODULES=
+      - VUFIND_CACHE_DIR=/usr/local/vufind/local/cache
+      - UID=1000
+      - DATABASE_USER=vufindtest
+      - DATABASE_PASS=vufindtestpass
+      - DATABASE_HOST=127.0.0.1
+      - DATABASE_PORT=3306
+      - DATABASE_NAME=vufind_test
+      - DATABASE_ROOT_PASSWORD=password
+      - HEADLESS_BROWSER=0
+      - VNC_SERVER=0
+#      - DISPLAY_PORT=99 # Default = 99
+    volumes:
+      - ./scripts/:/mnt/scripts/
+      - ./repo/:/usr/local/vufind/
+    ports:
+      - "5900:5900" # VNC
+      - "80:80"
+    restart: "no"
+    tty: true
+    deploy:
+      resources:
+        limits:
+          memory: 4g
+    shm_size: 4g

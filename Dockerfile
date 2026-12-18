@@ -1,4 +1,3 @@
-#FROM debian:trixie
 FROM ubuntu:26.10
 
 WORKDIR /

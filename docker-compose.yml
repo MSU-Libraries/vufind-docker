@@ -1,7 +1,7 @@
 services:
-  vufind-pr:
-    image: vufind-pr
-    container_name: vufind-pr
+  vufind-docker:
+    image: vufind-docker
+    container_name: vufind-docker
     environment:
       - VUFIND_LOCAL_DIR=/usr/local/vufind/local
       - VUFIND_HOME=/usr/local/vufind

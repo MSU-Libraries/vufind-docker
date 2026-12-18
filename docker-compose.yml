@@ -15,7 +15,7 @@ services:
       - DATABASE_NAME=vufind_test
       - DATABASE_ROOT_PASSWORD=password
       - HEADLESS_BROWSER=0
-      - VNC_SERVER=0
+      - VNC_SERVER=1
 #      - DISPLAY_PORT=99 # Default = 99
     volumes:
       - ./scripts/:/mnt/scripts/
